@@ -3,10 +3,12 @@ import { useNavigate } from "react-router";
 import { ApiKeysSection } from "./globalsettings/ApiKeysSection";
 import { ArchivedAgentsSection } from "./globalsettings/ArchivedAgentsSection";
 import { ChatPreferencesSection } from "./globalsettings/ChatPreferencesSection";
+import { CloudBackupSection } from "./globalsettings/CloudBackupSection";
 import { ExternalAgentsSection } from "./globalsettings/ExternalAgentsSection";
 import { ExtensionsSection } from "./globalsettings/ExtensionsSection";
 import { PeersSection } from "./globalsettings/PeersSection";
 import { PersonaTemplatesSection } from "./globalsettings/PersonaTemplatesSection";
+import { SafetySection } from "./globalsettings/SafetySection";
 import { SystemSection } from "./globalsettings/SystemSection";
 import { useEmbeddingModel } from "./globalsettings/useEmbeddingModel";
 import { useGeminiApiKey } from "./globalsettings/useGeminiApiKey";
@@ -69,13 +71,21 @@ export function GlobalSettings() {
           </Field>
         </SectionCard>
         <ApiKeysSection gemini={gemini} embedding={embedding} openai={openai} xai={xai} typesafe={typesafe} />
-        <ChatPreferencesSection enterSends={enterSends} setEnterSends={setEnterSends} />
+        <ChatPreferencesSection
+          enterSends={enterSends}
+          setEnterSends={setEnterSends}
+          sttKeyRevision={`${gemini.configured}:${gemini.saveToken}:${xai.configured}`}
+          setError={setError}
+          flashSuccess={flashSuccess}
+        />
+        <SafetySection setError={setError} />
         <PersonaTemplatesSection setError={setError} flashSuccess={flashSuccess} />
 
         <ExtensionsSection setError={setError} flashSuccess={flashSuccess} />
         <ExternalAgentsSection setError={setError} flashSuccess={flashSuccess} />
         <PeersSection setError={setError} flashSuccess={flashSuccess} />
         <ArchivedAgentsSection setError={setError} flashSuccess={flashSuccess} />
+        <CloudBackupSection setError={setError} flashSuccess={flashSuccess} />
         <SystemSection setError={setError} />
 
         {error && <Banner tone="error">{error}</Banner>}

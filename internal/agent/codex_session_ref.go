@@ -42,6 +42,11 @@ const codexFastServiceTier = "priority"
 // previously put on Fast (prevTier) gets an explicit null, which makes
 // codex drop back to the standard tier; any other thread gets no field at
 // all so the CLI / ~/.codex/config.toml default stays in charge.
+//
+// The tier is applied when kojo starts or resumes a thread. A native goal
+// already running in its own app-server keeps the tier it was resumed with
+// until that runtime next resumes the thread (the same timing as effort,
+// which goals receive via launch flags).
 func codexServiceTierParam(fast bool, prevTier string) (value any, set bool) {
 	if fast {
 		return codexFastServiceTier, true

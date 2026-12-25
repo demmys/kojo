@@ -354,6 +354,8 @@ export interface AgentConfig {
   persona: string;
   // Optional codexApps override; omitted = per-tool default.
   codexApps?: boolean;
+  // Optional codex Fast service tier (codex tool only); omitted = off.
+  codexFast?: boolean;
   // Task description from the task-first create flow. Seeded into the
   // new agent's MEMORY.md as a "## Mission" section server-side.
   mission?: string;

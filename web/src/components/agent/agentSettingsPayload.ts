@@ -44,6 +44,11 @@ export interface AgentSettingsFormState {
    * stored value (and the per-tool default) untouched.
    */
   codexApps?: boolean;
+  /**
+   * codex Fast service tier to send, or undefined to leave the stored
+   * value untouched. Stock codex tool only.
+   */
+  codexFast?: boolean;
   /** gemini maxOutputTokens; 0 = server default. */
   maxOutputTokens: number;
 }
@@ -71,6 +76,14 @@ export const GEMINI_MAX_OUTPUT_TOKENS_LIMIT = 65536;
 /** True for the backends driven by the codex CLI (codexApps applies). */
 export function isCodexCLITool(tool: string): boolean {
   return tool === "codex" || tool === "custom-codex";
+}
+
+/**
+ * True for the tool where the codex Fast service tier applies: the stock
+ * codex backend only (a custom-codex endpoint has no OpenAI tiers).
+ */
+export function supportsCodexFast(tool: string): boolean {
+  return tool === "codex";
 }
 
 /** Effective codexApps when the agent has no explicit value. */
@@ -201,6 +214,7 @@ export function buildAgentSavePayload(state: AgentSettingsFormState): AgentUpdat
     },
     disabledInjections: state.disabledInjections,
     codexApps: isCodexCLITool(state.tool) ? state.codexApps : undefined,
+    codexFast: supportsCodexFast(state.tool) ? state.codexFast : undefined,
     maxOutputTokens: supportsMaxOutputTokens(state.tool) ? state.maxOutputTokens : undefined,
   };
 }

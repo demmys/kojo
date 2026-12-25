@@ -30,6 +30,7 @@ import { AvatarGenerateButton } from "./AvatarGenerateButton";
 import {
   buildAgentSavePayload,
   defaultCodexApps,
+  supportsCodexFast,
   GEMINI_MAX_OUTPUT_TOKENS_LIMIT,
   defaultMaxOutputTokensFor,
   isCodexCLITool,
@@ -153,6 +154,8 @@ export function AgentSettings() {
   const [effort, setEffort] = useState<EffortLevel | "">("");
   // Explicit codexApps choice; null = follow the per-tool default.
   const [codexAppsOverride, setCodexAppsOverride] = useState<boolean | null>(null);
+  // codex Fast service tier (stock codex only).
+  const [codexFast, setCodexFast] = useState(false);
   // gemini maxOutputTokens; 0 = server default.
   const [maxOutputTokens, setMaxOutputTokens] = useState(0);
   const [responseLanguage, setResponseLanguage] = useState("");
@@ -386,6 +389,7 @@ export function AgentSettings() {
     setModel(a.model);
     setEffort((a.effort || "") as EffortLevel | "");
     setCodexAppsOverride(a.codexApps ?? null);
+    setCodexFast(a.codexFast ?? false);
     setMaxOutputTokens(a.maxOutputTokens ?? 0);
     setResponseLanguage(a.responseLanguage ?? "");
     setTool(a.tool);
@@ -747,6 +751,7 @@ export function AgentSettings() {
             codexAppsOverride !== null && codexAppsOverride !== agent?.codexApps
               ? codexAppsOverride
               : undefined,
+          codexFast: codexFast !== (agent?.codexFast ?? false) ? codexFast : undefined,
           maxOutputTokens,
           tool,
           customBaseURL,
@@ -1331,6 +1336,7 @@ export function AgentSettings() {
       model.trim() !== agent.model ||
       (supportsEffort(tool) && effort !== ((agent.effort || "") as EffortLevel | "")) ||
       (isCodexCLITool(tool) && codexAppsOverride !== (agent.codexApps ?? null)) ||
+      (supportsCodexFast(tool) && codexFast !== (agent.codexFast ?? false)) ||
       (supportsMaxOutputTokens(tool) && maxOutputTokens !== (agent.maxOutputTokens ?? 0)) ||
       tool.trim() !== agent.tool ||
       (usesCustomBaseURL(tool) &&
@@ -1838,6 +1844,15 @@ export function AgentSettings() {
                 }
                 title={t("settings.codexApps")}
                 desc={t("settings.codexAppsDesc")}
+              />
+            )}
+
+            {supportsCodexFast(tool) && (
+              <ToggleRow
+                checked={codexFast}
+                onChange={setCodexFast}
+                title={t("settings.codexFast")}
+                desc={t("settings.codexFastDesc")}
               />
             )}
 
